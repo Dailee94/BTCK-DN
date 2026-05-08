@@ -1,4 +1,42 @@
-p {
-  color: red;
-  font-size: 20px;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: monospace;
+}
+
+body {
+  background-color: #08090b;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 240px 1fr 305px;
+  height: 100vh;
+}
+
+.sidebar-left {
+  background-color: #13141a;
+  border-right: 0.5px solid #27272f;
+  position: relative;
+}
+
+.content {
+  background-color: #0f1014;
+  border-right: 0.5px solid #27272f;
+}
+
+.sidebar-right {
+  background-color: #13141a;
+}
+
+.sidebar-left .views {
+  color: #fafafa;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
 }
