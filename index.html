@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,57 +7,101 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="main">
-      <aside class="sidebar-left">
-        <div class="section">
-          <h3 class="section-title">VIEWS</h3>
-          <ul class="menu-list">
-            <li>Today</li>
-            <li>Upcoming</li>
-            <li>Inbox</li>
-            <li>Completed</li>
-          </ul>
-        </div>
+    <div class="container">
+      <header class="header">
+        <div class="logo">PTIT</div>
+        <div class="system-status">V1.0.4 - SYSTEM ACTIVE</div>
+      </header>
 
-        <div class="section">
-          <h3 class="section-title">PROJECTS</h3>
-          <ul class="menu-list">
-            <li>Algorithms</li>
-            <li>Distributed</li>
-            <li>OS</li>
-            <li>Capstone</li>
-            <li>Career</li>
-            <li>Personal</li>
-            <li>Back-end Dev</li>
-            <li>UI/UX Design</li>
-          </ul>
+      <div class="main-content">
+        <aside class="sidebar-left">
+          <section>
+            <p class="section-title">VIEWS</p>
+            <ul>
+              <li class="active">Today</li>
+              <li>Upcoming</li>
+              <li>Inbox</li>
+              <li>Completed</li>
+            </ul>
+          </section>
+          <section>
+            <p class="section-title">PROJECTS</p>
+            <ul>
+              <li>Algorithms</li>
+              <li>Distributed</li>
+              <li class="highlight">OS (Operating Systems)</li>
+              <li>Capstone</li>
+              <li class="action">+ CREATE_NEW_PROJECT</li>
+            </ul>
+          </section>
+          <section>
+            <p class="section-title">TAGS</p>
+            <div class="tag-cloud">
+              <span>#hard</span> <span>#graded</span> <span>#reading</span>
+              <span>#meeting</span> <span>#lab</span>
+            </div>
+          </section>
+        </aside>
 
-          <div class="new-project">+ NEW PROJECT</div>
-        </div>
+        <main class="task-list">
+          <h1>Today's Tasks</h1>
+          <p class="date-info">MAY 24, 2024 — 8 TASKS REMAINING</p>
 
-        <div class="section">
-          <h3 class="section-title">TAGS</h3>
-        </div>
-      </aside>
+          <div class="task-item active-task">
+            <input type="checkbox" />
+            <div class="task-details">
+              <h3>Implement Process Scheduler</h3>
+              <p>OS • #lab • Due 11:59 PM</p>
+            </div>
+          </div>
 
-      <!-- Nội dung giữa -->
-      <main class="content">
-        <div class="content-box">
-          <h1>Main Content Area</h1>
-          <p>
-            This is where your main list or<br />
-            dashboard tasks would go.
-          </p>
-        </div>
-      </main>
+          <div class="task-item">
+            <input type="checkbox" />
+            <div class="task-details">
+              <h3>Finish CS-241 problem set 04</h3>
+              <p>Algorithms • #graded • Due in 2 days</p>
+            </div>
+          </div>
 
-      <!-- Sidebar phải -->
-      <aside class="sidebar-right">
-        <div class="details-box">
-          <h2>Details</h2>
-          <p>Task information, comments, or secondary details appear here.</p>
-        </div>
-      </aside>
+          <div class="task-item">
+            <input type="checkbox" />
+            <div class="task-details">
+              <h3>Team sync for Capstone</h3>
+              <p>Capstone • #meeting • 4:00 PM</p>
+            </div>
+          </div>
+        </main>
+
+        <aside class="sidebar-right">
+          <p class="inspector-id">INSPECTOR / T-104</p>
+          <h2>Finish CS-241 problem set 04</h2>
+
+          <div class="info-grid">
+            <div class="label">STATUS</div>
+            <div class="value">IN_PROGRESS</div>
+            <div class="label">PROJECT</div>
+            <div class="value">ALGORITHMS</div>
+            <div class="label">DUE_DATE</div>
+            <div class="value">OCT 24, 2024</div>
+            <div class="label">PRIORITY</div>
+            <div class="value">CRITICAL</div>
+          </div>
+
+          <div class="subtasks">
+            <p class="section-title">SUBTASKS [0/3]</p>
+            <label><input type="checkbox" /> Complete exercise 1 & 2</label>
+            <label><input type="checkbox" /> Review Big O complexity</label>
+          </div>
+
+          <div class="notes">
+            <p class="section-title">SYSTEM_NOTES</p>
+            <div class="note-box">
+              Office hours moved to 4pm. Submit via Gradescope. Ensure all local
+              tests pass before...
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   </body>
 </html>
