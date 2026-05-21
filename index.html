@@ -3,105 +3,320 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Focus Todo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="styles.css" />
   </head>
+
   <body>
-    <div class="container">
-      <header class="header">
-        <div class="logo">PTIT</div>
-        <div class="system-status">V1.0.4 - SYSTEM ACTIVE</div>
-      </header>
-
-      <div class="main-content">
-        <aside class="sidebar-left">
-          <section>
-            <p class="section-title">VIEWS</p>
-            <ul>
-              <li class="active">Today</li>
-              <li>Upcoming</li>
-              <li>Inbox</li>
-              <li>Completed</li>
-            </ul>
-          </section>
-          <section>
-            <p class="section-title">PROJECTS</p>
-            <ul>
-              <li>Algorithms</li>
-              <li>Distributed</li>
-              <li class="highlight">OS (Operating Systems)</li>
-              <li>Capstone</li>
-              <li class="action">+ CREATE_NEW_PROJECT</li>
-            </ul>
-          </section>
-          <section>
-            <p class="section-title">TAGS</p>
-            <div class="tag-cloud">
-              <span>#hard</span> <span>#graded</span> <span>#reading</span>
-              <span>#meeting</span> <span>#lab</span>
-            </div>
-          </section>
-        </aside>
-
-        <main class="task-list">
-          <h1>Today's Tasks</h1>
-          <p class="date-info">MAY 24, 2024 — 8 TASKS REMAINING</p>
-
-          <div class="task-item active-task">
-            <input type="checkbox" />
-            <div class="task-details">
-              <h3>Implement Process Scheduler</h3>
-              <p>OS • #lab • Due 11:59 PM</p>
-            </div>
-          </div>
-
-          <div class="task-item">
-            <input type="checkbox" />
-            <div class="task-details">
-              <h3>Finish CS-241 problem set 04</h3>
-              <p>Algorithms • #graded • Due in 2 days</p>
-            </div>
-          </div>
-
-          <div class="task-item">
-            <input type="checkbox" />
-            <div class="task-details">
-              <h3>Team sync for Capstone</h3>
-              <p>Capstone • #meeting • 4:00 PM</p>
-            </div>
-          </div>
-        </main>
-
-        <aside class="sidebar-right">
-          <p class="inspector-id">INSPECTOR / T-104</p>
-          <h2>Finish CS-241 problem set 04</h2>
-
-          <div class="info-grid">
-            <div class="label">STATUS</div>
-            <div class="value">IN_PROGRESS</div>
-            <div class="label">PROJECT</div>
-            <div class="value">ALGORITHMS</div>
-            <div class="label">DUE_DATE</div>
-            <div class="value">OCT 24, 2024</div>
-            <div class="label">PRIORITY</div>
-            <div class="value">CRITICAL</div>
-          </div>
-
-          <div class="subtasks">
-            <p class="section-title">SUBTASKS [0/3]</p>
-            <label><input type="checkbox" /> Complete exercise 1 & 2</label>
-            <label><input type="checkbox" /> Review Big O complexity</label>
-          </div>
-
-          <div class="notes">
-            <p class="section-title">SYSTEM_NOTES</p>
-            <div class="note-box">
-              Office hours moved to 4pm. Submit via Gradescope. Ensure all local
-              tests pass before...
-            </div>
-          </div>
-        </aside>
+    <div class="topbar">
+      <div class="logo">
+        <span class="dot"></span>
+        <span>~/</span>
+        <span class="brand">focus.todo</span>
+        <span class="branch">main</span>
       </div>
+
+      <div class="top-right">
+        <div class="search-box">
+          $ search or run...
+          <span class="kbd">⌘K</span>
+        </div>
+
+        <div class="sync">SYNC <span class="sync-dot"></span> 14:32</div>
+
+        <div class="version">v1.4.2</div>
+      </div>
+    </div>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="section-title">VIEWS</div>
+
+        <div class="nav-item active">
+          <span>◆ Today</span>
+          <span>4</span>
+        </div>
+
+        <div class="nav-item">
+          <span>▷ Upcoming</span>
+          <span>3</span>
+        </div>
+
+        <div class="nav-item">
+          <span>□ Inbox</span>
+          <span>8</span>
+        </div>
+
+        <div class="nav-item">
+          <span>✓ Completed</span>
+          <span>142</span>
+        </div>
+
+        <div class="section-title mt">PROJECTS</div>
+
+        <div class="project-row">
+          <div><span class="project-dot cyan"></span>Algorithms</div>
+          <span>7</span>
+        </div>
+
+        <div class="project-row">
+          <div><span class="project-dot purple"></span>Distributed</div>
+          <span>4</span>
+        </div>
+
+        <div class="project-row">
+          <div><span class="project-dot green"></span>OS</div>
+          <span>3</span>
+        </div>
+
+        <div class="project-row">
+          <div><span class="project-dot orange"></span>Capstone</div>
+          <span>12</span>
+        </div>
+
+        <div class="project-row">
+          <div><span class="project-dot yellow"></span>Career</div>
+          <span>5</span>
+        </div>
+
+        <div class="project-row">
+          <div><span class="project-dot pink"></span>Personal</div>
+          <span>9</span>
+        </div>
+
+        <div class="new-project">+ NEW PROJECT</div>
+
+        <div class="section-title mt">TAGS</div>
+
+        <div class="tags">
+          <span>#hard</span>
+          <span>#graded</span>
+          <span>#reading</span>
+          <span>#meeting</span>
+          <span>#team</span>
+          <span>#lab</span>
+          <span>#health</span>
+          <span>#daily</span>
+          <span>#internship</span>
+          <span>#deadline</span>
+          <span>#bill</span>
+        </div>
+
+        <div class="section-title mt">STREAK</div>
+
+        <div class="streak">
+          <div class="streak-number">23</div>
+          <div class="streak-label">DAY STREAK</div>
+
+          <div class="week">
+            <div class="day active"></div>
+            <div class="day active"></div>
+            <div class="day active"></div>
+            <div class="day"></div>
+            <div class="day active"></div>
+            <div class="day off"></div>
+            <div class="day active"></div>
+          </div>
+
+          <div class="week-labels">
+            <span>M</span>
+            <span>T</span>
+            <span>W</span>
+            <span>T</span>
+            <span>F</span>
+            <span>S</span>
+            <span>S</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="header-row">
+          <div class="title-wrap">
+            <div class="page-title">
+              <span class="arrow">&gt;</span>
+              TODAY
+            </div>
+
+            <div class="stats">4/9 done • 27/35 this week</div>
+          </div>
+
+          <div class="view-switch">
+            <button class="active-btn">LIST</button>
+            <button>BOARD</button>
+            <button>CAL</button>
+          </div>
+        </div>
+
+        <div class="quick-add">
+          <span>+</span>
+          add task... use @project #tag !priority due:tomorrow
+          <span class="quick-key">N</span>
+        </div>
+
+        <div class="group-title overdue">OVERDUE <span>[01]</span></div>
+
+        <div class="task-row">
+          <div class="task-left">
+            <div class="checkbox"></div>
+            <div class="priority red"></div>
+            <div class="task-name">Submit lab report — Operating Systems</div>
+          </div>
+
+          <div class="task-meta">
+            <span class="tag">#Lab</span>
+            <span class="project os">■ OS</span>
+            <span class="due red-text">Yesterday</span>
+          </div>
+        </div>
+
+        <div class="group-title today">
+          TODAY • 07 MAY 2026 <span>[04]</span>
+        </div>
+
+        <div class="task-row selected">
+          <div class="task-left">
+            <div class="checkbox"></div>
+            <div class="priority cyan-line"></div>
+            <div class="task-name">Finish CS-241 problem set 04</div>
+          </div>
+
+          <div class="task-meta">
+            <span class="subtask">[2/3]</span>
+            <span class="tag">#hard</span>
+            <span class="tag">#graded</span>
+            <span class="project algo">■ Algorithms</span>
+            <span class="due cyan-text">Today • 23:59</span>
+          </div>
+        </div>
+
+        <div class="task-row">
+          <div class="task-left">
+            <div class="checkbox"></div>
+            <div class="priority yellow-line"></div>
+            <div class="task-name">Read Chapter 7 — Distributed Systems</div>
+          </div>
+
+          <div class="task-meta">
+            <span class="tag">#reading</span>
+            <span class="project distributed">■ Distributed</span>
+            <span class="due cyan-text">Today • 18:00</span>
+          </div>
+        </div>
+
+        <div class="task-row">
+          <div class="task-left">
+            <div class="checkbox"></div>
+            <div class="priority orange-line"></div>
+            <div class="task-name">Group meeting — Senior project sync</div>
+          </div>
+
+          <div class="task-meta">
+            <span class="subtask">[0/2]</span>
+            <span class="tag">#meeting</span>
+            <span class="tag">#team</span>
+            <span class="project capstone">■ Capstone</span>
+            <span class="due cyan-text">Today • 15:30</span>
+          </div>
+        </div>
+
+        <div class="task-row completed">
+          <div class="task-left">
+            <div class="checkbox checked">✓</div>
+            <div class="priority muted"></div>
+            <div class="task-name">Drink water & 20 min walk</div>
+          </div>
+
+          <div class="task-meta">
+            <span class="tag">#health</span>
+            <span class="tag">#daily</span>
+            <span class="project personal">■ Personal</span>
+            <span class="due cyan-text">Today</span>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <span>WEEK PROGRESS</span>
+
+            <div class="progress-number">
+              <strong>27/35</strong>
+              <span>77%</span>
+            </div>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="detail">
+        <div class="detail-top">TASK / T1</div>
+
+        <div class="detail-title">Finish CS-241 problem set 04</div>
+
+        <div class="detail-row">
+          <span>STATUS</span>
+          <strong>■ ACTIVE</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>PROJECT</span>
+          <strong class="cyan-text">■ Algorithms</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>DUE</span>
+          <strong>Today • 23:59</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>PRIORITY</span>
+          <strong class="red-text">!!! HIGH</strong>
+        </div>
+
+        <div class="detail-row tags-row">
+          <span>TAGS</span>
+
+          <div class="detail-tags">
+            <span>#hard</span>
+            <span>#graded</span>
+          </div>
+        </div>
+
+        <div class="subtask-title">SUBTASKS [2/3]</div>
+
+        <div class="sub-progress">
+          <div class="sub-fill"></div>
+        </div>
+
+        <div class="subtask done">☑ Dijkstra implementation</div>
+        <div class="subtask done">☑ Write proof for Q3</div>
+        <div class="subtask">☐ Run test cases & submit</div>
+
+        <div class="add-subtask">+ ADD SUBTASK</div>
+
+        <div class="notes-title">NOTES</div>
+
+        <div class="notes-box">
+          Office hours moved to 4pm.<br /><br />
+          Submit via Gradescope.
+        </div>
+
+        <div class="actions">
+          <button>↵ COMPLETE</button>
+          <button>E EDIT</button>
+          <button>⌫ DELETE</button>
+        </div>
+      </aside>
     </div>
   </body>
 </html>
