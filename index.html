@@ -3,318 +3,498 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Focus Todo</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <title>focus.todo - Clone</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="app.js" defer></script>
   </head>
-
   <body>
-    <div class="topbar">
-      <div class="logo">
-        <span class="dot"></span>
-        <span>~/</span>
-        <span class="brand">focus.todo</span>
-        <span class="branch">main</span>
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+      <div class="logo-container">
+        <span class="logo-main">focus.todo</span>
+        <span class="logo-sep">—</span>
+        <span class="logo-sub">main</span>
       </div>
 
-      <div class="top-right">
-        <div class="search-box">
-          $ search or run...
-          <span class="kbd">⌘K</span>
+      <div class="header-right">
+        <div class="search-container">
+          <span class="search-icon">$</span>
+          <input
+            type="text"
+            placeholder="search or run..."
+            class="search-input"
+          />
+          <span class="search-shortcut">⌘K</span>
         </div>
-
-        <div class="sync">SYNC <span class="sync-dot"></span> 14:32</div>
-
-        <div class="version">v1.4.2</div>
-      </div>
-    </div>
-
-    <div class="app">
-      <aside class="sidebar">
-        <div class="section-title">VIEWS</div>
-
-        <div class="nav-item active">
-          <span>◆ Today</span>
-          <span>4</span>
-        </div>
-
-        <div class="nav-item">
-          <span>▷ Upcoming</span>
-          <span>3</span>
-        </div>
-
-        <div class="nav-item">
-          <span>□ Inbox</span>
-          <span>8</span>
-        </div>
-
-        <div class="nav-item">
-          <span>✓ Completed</span>
-          <span>142</span>
-        </div>
-
-        <div class="section-title mt">PROJECTS</div>
-
-        <div class="project-row">
-          <div><span class="project-dot cyan"></span>Algorithms</div>
-          <span>7</span>
-        </div>
-
-        <div class="project-row">
-          <div><span class="project-dot purple"></span>Distributed</div>
-          <span>4</span>
-        </div>
-
-        <div class="project-row">
-          <div><span class="project-dot green"></span>OS</div>
-          <span>3</span>
-        </div>
-
-        <div class="project-row">
-          <div><span class="project-dot orange"></span>Capstone</div>
-          <span>12</span>
-        </div>
-
-        <div class="project-row">
-          <div><span class="project-dot yellow"></span>Career</div>
-          <span>5</span>
-        </div>
-
-        <div class="project-row">
-          <div><span class="project-dot pink"></span>Personal</div>
-          <span>9</span>
-        </div>
-
-        <div class="new-project">+ NEW PROJECT</div>
-
-        <div class="section-title mt">TAGS</div>
-
-        <div class="tags">
-          <span>#hard</span>
-          <span>#graded</span>
-          <span>#reading</span>
-          <span>#meeting</span>
-          <span>#team</span>
-          <span>#lab</span>
-          <span>#health</span>
-          <span>#daily</span>
-          <span>#internship</span>
-          <span>#deadline</span>
-          <span>#bill</span>
-        </div>
-
-        <div class="section-title mt">STREAK</div>
-
-        <div class="streak">
-          <div class="streak-number">23</div>
-          <div class="streak-label">DAY STREAK</div>
-
-          <div class="week">
-            <div class="day active"></div>
-            <div class="day active"></div>
-            <div class="day active"></div>
-            <div class="day"></div>
-            <div class="day active"></div>
-            <div class="day off"></div>
-            <div class="day active"></div>
+        <div class="sync-info">
+          <span>SYNC</span>
+          <div class="sync-time">
+            <div class="sync-dot"></div>
+            <span>14:32</span>
           </div>
+          <span>v1.4.2</span>
+        </div>
+      </div>
+    </header>
 
-          <div class="week-labels">
-            <span>M</span>
-            <span>T</span>
-            <span>W</span>
-            <span>T</span>
-            <span>F</span>
-            <span>S</span>
-            <span>S</span>
+    <div class="app-container">
+      <!-- Left Sidebar -->
+      <aside class="sidebar custom-scrollbar">
+        <div class="sidebar-section">
+          <h3 class="section-title">Views</h3>
+          <ul class="nav-list">
+            <li class="nav-item active">
+              <div class="nav-item-content">
+                <i
+                  data-lucide="diamond"
+                  class="text-teal"
+                  style="fill: currentColor; width: 12px; height: 12px"
+                ></i>
+                <span>Today</span>
+              </div>
+              <span class="nav-item-count">4</span>
+            </li>
+            <li class="nav-item">
+              <div class="nav-item-content">
+                <i
+                  data-lucide="play"
+                  style="transform: rotate(-90deg); width: 12px; height: 12px"
+                ></i>
+                <span>Upcoming</span>
+              </div>
+              <span class="nav-item-count">3</span>
+            </li>
+            <li class="nav-item">
+              <div class="nav-item-content">
+                <i data-lucide="square" style="width: 12px; height: 12px"></i>
+                <span>Inbox</span>
+              </div>
+              <span class="nav-item-count">8</span>
+            </li>
+            <li class="nav-item">
+              <div class="nav-item-content">
+                <i
+                  data-lucide="check-square"
+                  style="width: 12px; height: 12px"
+                ></i>
+                <span>Completed</span>
+              </div>
+              <span class="nav-item-count">142</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="section-title">Projects</h3>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <div class="nav-item-content">
+                <div class="project-dot bg-teal"></div>
+                <span>Algorithms</span>
+              </div>
+              <span class="nav-item-count">7</span>
+            </li>
+            <li class="nav-item">
+              <div class="nav-item-content">
+                <div class="project-dot bg-purple"></div>
+                <span>Distributed</span>
+              </div>
+              <span class="nav-item-count">4</span>
+            </li>
+            <li class="nav-item">
+              <div class="nav-item-content">
+                <div class="project-dot bg-green"></div>
+                <span>OS</span>
+              </div>
+              <span class="nav-item-count">3</span>
+            </li>
+            <li class="nav-item">
+              <div class="nav-item-content">
+                <div class="project-dot bg-orange"></div>
+                <span>Capstone</span>
+              </div>
+              <span class="nav-item-count">12</span>
+            </li>
+            <li class="nav-item">
+              <div class="nav-item-content">
+                <div class="project-dot bg-pink"></div>
+                <span>Career</span>
+              </div>
+              <span class="nav-item-count">5</span>
+            </li>
+            <li class="nav-item">
+              <div class="nav-item-content">
+                <div
+                  class="project-dot"
+                  style="background-color: #60a5fa"
+                ></div>
+                <span>Personal</span>
+              </div>
+              <span class="nav-item-count">9</span>
+            </li>
+          </ul>
+          <button class="btn-new-project">+ NEW PROJECT</button>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="section-title">Tags</h3>
+          <div class="tags-container">
+            <span class="tag">#hard</span>
+            <span class="tag">#graded</span>
+            <span class="tag">#reading</span>
+            <span class="tag">#meeting</span>
+            <span class="tag">#team</span>
+            <span class="tag">#lab</span>
+            <span class="tag">#health</span>
+            <span class="tag">#daily</span>
+            <span class="tag">#internship</span>
+            <span class="tag">#deadline</span>
+            <span class="tag">#bill</span>
+          </div>
+        </div>
+
+        <div class="streak-section">
+          <div class="streak-info">
+            <span class="streak-label">Streak</span>
+            <div class="streak-value-container">
+              <span class="streak-number">23</span>
+              <span class="streak-text">DAY STREAK</span>
+            </div>
+          </div>
+          <div class="streak-chart">
+            <div class="chart-bar" style="height: 16px"></div>
+            <div class="chart-bar" style="height: 24px"></div>
+            <div class="chart-bar" style="height: 12px"></div>
+            <div class="chart-bar" style="height: 32px"></div>
+            <div class="chart-bar" style="height: 20px"></div>
+            <div class="chart-bar" style="height: 16px"></div>
+            <div class="chart-bar active" style="height: 40px"></div>
+          </div>
+          <div class="chart-days">
+            <span>M</span><span>T</span><span>W</span><span>T</span
+            ><span>F</span><span>S</span><span>S</span>
           </div>
         </div>
       </aside>
 
-      <main class="content">
-        <div class="header-row">
-          <div class="title-wrap">
-            <div class="page-title">
-              <span class="arrow">&gt;</span>
-              TODAY
-            </div>
-
-            <div class="stats">4/9 done • 27/35 this week</div>
+      <!-- Main Content -->
+      <main class="main-content custom-scrollbar">
+        <div class="main-header">
+          <div class="view-title-container">
+            <h1 class="view-title"><span class="title-caret">></span> TODAY</h1>
+            <span class="view-stats">4/9 done · 27/35 this week</span>
           </div>
-
-          <div class="view-switch">
-            <button class="active-btn">LIST</button>
-            <button>BOARD</button>
-            <button>CAL</button>
+          <div class="view-toggle">
+            <button class="toggle-btn active">LIST</button>
+            <button class="toggle-btn">BOARD</button>
+            <button class="toggle-btn">CAL</button>
           </div>
         </div>
 
-        <div class="quick-add">
-          <span>+</span>
-          add task... use @project #tag !priority due:tomorrow
-          <span class="quick-key">N</span>
-        </div>
-
-        <div class="group-title overdue">OVERDUE <span>[01]</span></div>
-
-        <div class="task-row">
-          <div class="task-left">
-            <div class="checkbox"></div>
-            <div class="priority red"></div>
-            <div class="task-name">Submit lab report — Operating Systems</div>
-          </div>
-
-          <div class="task-meta">
-            <span class="tag">#Lab</span>
-            <span class="project os">■ OS</span>
-            <span class="due red-text">Yesterday</span>
+        <div class="add-task-container">
+          <div class="add-task-wrapper">
+            <span class="add-task-icon">+</span>
+            <input
+              type="text"
+              placeholder="add task... use @project #tag !priority due:tomorrow"
+              class="add-task-input"
+            />
+            <span class="add-task-shortcut">N</span>
           </div>
         </div>
 
-        <div class="group-title today">
-          TODAY • 07 MAY 2026 <span>[04]</span>
-        </div>
-
-        <div class="task-row selected">
-          <div class="task-left">
-            <div class="checkbox"></div>
-            <div class="priority cyan-line"></div>
-            <div class="task-name">Finish CS-241 problem set 04</div>
+        <!-- Overdue Section -->
+        <section class="task-section">
+          <div class="section-header">
+            <h2 class="section-name text-pink">Overdue</h2>
+            <span class="section-info">[01]</span>
           </div>
-
-          <div class="task-meta">
-            <span class="subtask">[2/3]</span>
-            <span class="tag">#hard</span>
-            <span class="tag">#graded</span>
-            <span class="project algo">■ Algorithms</span>
-            <span class="due cyan-text">Today • 23:59</span>
-          </div>
-        </div>
-
-        <div class="task-row">
-          <div class="task-left">
-            <div class="checkbox"></div>
-            <div class="priority yellow-line"></div>
-            <div class="task-name">Read Chapter 7 — Distributed Systems</div>
-          </div>
-
-          <div class="task-meta">
-            <span class="tag">#reading</span>
-            <span class="project distributed">■ Distributed</span>
-            <span class="due cyan-text">Today • 18:00</span>
-          </div>
-        </div>
-
-        <div class="task-row">
-          <div class="task-left">
-            <div class="checkbox"></div>
-            <div class="priority orange-line"></div>
-            <div class="task-name">Group meeting — Senior project sync</div>
-          </div>
-
-          <div class="task-meta">
-            <span class="subtask">[0/2]</span>
-            <span class="tag">#meeting</span>
-            <span class="tag">#team</span>
-            <span class="project capstone">■ Capstone</span>
-            <span class="due cyan-text">Today • 15:30</span>
-          </div>
-        </div>
-
-        <div class="task-row completed">
-          <div class="task-left">
-            <div class="checkbox checked">✓</div>
-            <div class="priority muted"></div>
-            <div class="task-name">Drink water & 20 min walk</div>
-          </div>
-
-          <div class="task-meta">
-            <span class="tag">#health</span>
-            <span class="tag">#daily</span>
-            <span class="project personal">■ Personal</span>
-            <span class="due cyan-text">Today</span>
-          </div>
-        </div>
-
-        <div class="progress-card">
-          <div class="progress-top">
-            <span>WEEK PROGRESS</span>
-
-            <div class="progress-number">
-              <strong>27/35</strong>
-              <span>77%</span>
+          <div class="task-list">
+            <div class="task-row">
+              <div class="task-checkbox"></div>
+              <div class="task-indicator bg-pink"></div>
+              <span class="task-text"
+                >Submit lab report — Operating Systems</span
+              >
+              <div class="task-meta">
+                <span class="tag">#lab</span>
+                <span class="tag">#OS</span>
+              </div>
+              <span class="task-due text-pink">Yesterday</span>
             </div>
           </div>
+        </section>
 
-          <div class="progress-bar">
-            <div class="progress-fill"></div>
+        <!-- Today Section -->
+        <section class="task-section">
+          <div class="section-header">
+            <h2 class="section-name text-teal">Today</h2>
+            <span class="section-info">· 07 MAY 2026 [04]</span>
+          </div>
+
+          <div class="task-list">
+            <!-- Task 1 (Active) -->
+            <div class="task-row active-task">
+              <div
+                class="task-checkbox"
+                style="border-color: rgba(135, 232, 222, 0.5)"
+              ></div>
+              <div class="task-indicator bg-teal"></div>
+              <span class="task-text" style="font-weight: bold"
+                >Finish CS-241 problem set 04</span
+              >
+              <div class="task-meta">
+                <span class="task-subtasks-count">[2/3]</span>
+                <span class="tag">#hard</span>
+                <span class="tag">#graded</span>
+                <div class="task-project-tag">
+                  <div
+                    class="project-dot bg-teal"
+                    style="width: 6px; height: 6px"
+                  ></div>
+                  <span>Algorithms</span>
+                </div>
+              </div>
+              <span class="task-due">Today · 23:59</span>
+            </div>
+
+            <!-- Task 2 -->
+            <div class="task-row">
+              <div class="task-checkbox"></div>
+              <div class="task-indicator bg-purple"></div>
+              <span class="task-text"
+                >Read Chapter 7 — Distributed Systems</span
+              >
+              <div class="task-meta">
+                <span class="tag">#reading</span>
+                <div class="task-project-tag">
+                  <div
+                    class="project-dot bg-purple"
+                    style="width: 6px; height: 6px"
+                  ></div>
+                  <span>Distributed</span>
+                </div>
+              </div>
+              <span class="task-due">Today · 18:00</span>
+            </div>
+
+            <!-- Task 3 -->
+            <div class="task-row">
+              <div class="task-checkbox"></div>
+              <div class="task-indicator bg-orange"></div>
+              <span class="task-text">Group meeting — Senior project sync</span>
+              <div class="task-meta">
+                <span class="task-subtasks-count">[0/2]</span>
+                <span class="tag">#meeting</span>
+                <span class="tag">#team</span>
+                <div class="task-project-tag">
+                  <div
+                    class="project-dot bg-orange"
+                    style="width: 6px; height: 6px"
+                  ></div>
+                  <span>Capstone</span>
+                </div>
+              </div>
+              <span class="task-due">Today · 15:30</span>
+            </div>
+
+            <!-- Task 4 (Completed) -->
+            <div class="task-row completed">
+              <div class="task-checkbox">
+                <i
+                  data-lucide="check"
+                  style="width: 12px; height: 12px; color: black"
+                ></i>
+              </div>
+              <div class="task-indicator bg-pink"></div>
+              <span class="task-text">Drink water & 20 min walk</span>
+              <div class="task-meta">
+                <span class="tag">#health</span>
+                <span class="tag">#daily</span>
+                <div class="task-project-tag">
+                  <div
+                    class="project-dot bg-pink"
+                    style="width: 6px; height: 6px"
+                  ></div>
+                  <span>Personal</span>
+                </div>
+              </div>
+              <span class="task-due">Today</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Progress -->
+        <div class="bottom-progress-section">
+          <div class="progress-header">
+            <div class="progress-info">
+              <span class="progress-label">Week Progress</span>
+              <span class="progress-value">27/35</span>
+              <span class="progress-percent">77%</span>
+            </div>
+            <div class="progress-mini-chart">
+              <div
+                class="mini-bar bg-teal"
+                style="height: 8px; width: 4px; margin-right: 1px"
+              ></div>
+              <div
+                class="mini-bar bg-teal"
+                style="height: 16px; width: 4px; margin-right: 1px"
+              ></div>
+              <div
+                class="mini-bar bg-teal"
+                style="height: 12px; width: 4px; margin-right: 1px"
+              ></div>
+              <div
+                class="mini-bar bg-teal"
+                style="height: 24px; width: 4px; margin-right: 1px"
+              ></div>
+              <div
+                class="mini-bar bg-teal"
+                style="height: 20px; width: 4px; margin-right: 1px"
+              ></div>
+              <div
+                class="mini-bar"
+                style="
+                  background-color: #2d2d2d;
+                  height: 16px;
+                  width: 4px;
+                  margin-right: 1px;
+                "
+              ></div>
+              <div
+                class="mini-bar"
+                style="
+                  background-color: #2d2d2d;
+                  height: 28px;
+                  width: 4px;
+                  margin-right: 1px;
+                "
+              ></div>
+              <div
+                class="mini-bar bg-teal"
+                style="height: 32px; width: 4px; margin-right: 1px"
+              ></div>
+              <div
+                class="mini-bar bg-teal"
+                style="height: 24px; width: 4px; margin-right: 1px"
+              ></div>
+              <div
+                class="mini-bar bg-teal"
+                style="height: 20px; width: 4px"
+              ></div>
+            </div>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" style="width: 77%"></div>
           </div>
         </div>
       </main>
 
-      <aside class="detail">
-        <div class="detail-top">TASK / T1</div>
-
-        <div class="detail-title">Finish CS-241 problem set 04</div>
-
-        <div class="detail-row">
-          <span>STATUS</span>
-          <strong>■ ACTIVE</strong>
+      <!-- Right Detail Sidebar -->
+      <aside class="detail-sidebar custom-scrollbar">
+        <div class="detail-header">
+          <span class="detail-id">Task / T1</span>
+          <h2 class="detail-title">Finish CS-241 problem set 04</h2>
         </div>
 
-        <div class="detail-row">
-          <span>PROJECT</span>
-          <strong class="cyan-text">■ Algorithms</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>DUE</span>
-          <strong>Today • 23:59</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>PRIORITY</span>
-          <strong class="red-text">!!! HIGH</strong>
-        </div>
-
-        <div class="detail-row tags-row">
-          <span>TAGS</span>
-
-          <div class="detail-tags">
-            <span>#hard</span>
-            <span>#graded</span>
+        <div class="detail-fields">
+          <div class="detail-field">
+            <span class="field-label">Status</span>
+            <div class="field-value">
+              <div class="status-dot"></div>
+              <span class="status-text">Active</span>
+            </div>
+          </div>
+          <div class="detail-field">
+            <span class="field-label">Project</span>
+            <div class="field-value">
+              <div class="project-dot bg-teal"></div>
+              <span>Algorithms</span>
+            </div>
+          </div>
+          <div class="detail-field">
+            <span class="field-label">Due</span>
+            <span class="field-value">Today · 23:59</span>
+          </div>
+          <div class="detail-field">
+            <span class="field-label">Priority</span>
+            <span class="priority-high">!!! HIGH</span>
+          </div>
+          <div class="detail-field">
+            <span class="field-label">Tags</span>
+            <div class="tags-container">
+              <span class="tag">#hard</span>
+              <span class="tag">#graded</span>
+            </div>
           </div>
         </div>
 
-        <div class="subtask-title">SUBTASKS [2/3]</div>
-
-        <div class="sub-progress">
-          <div class="sub-fill"></div>
+        <div class="subtasks-section">
+          <div class="subtasks-header">
+            <span class="subtasks-title">Subtasks [2/3]</span>
+            <div class="subtasks-progress-bar">
+              <div class="subtasks-progress-fill" style="width: 66%"></div>
+            </div>
+          </div>
+          <ul class="subtask-list">
+            <li class="subtask-item completed">
+              <div class="subtask-checkbox checked">
+                <i
+                  data-lucide="check"
+                  style="width: 10px; height: 10px; color: black"
+                ></i>
+              </div>
+              <span class="subtask-text">Dijkstra implementation</span>
+            </li>
+            <li class="subtask-item completed">
+              <div class="subtask-checkbox checked">
+                <i
+                  data-lucide="check"
+                  style="width: 10px; height: 10px; color: black"
+                ></i>
+              </div>
+              <span class="subtask-text">Write proof for Q3</span>
+            </li>
+            <li class="subtask-item">
+              <div class="subtask-checkbox unchecked"></div>
+              <span class="subtask-text">Run test cases & submit</span>
+            </li>
+            <li class="add-subtask">
+              <span class="add-subtask-icon">+</span>
+              <span class="add-subtask-text">Add subtask</span>
+            </li>
+          </ul>
         </div>
 
-        <div class="subtask done">☑ Dijkstra implementation</div>
-        <div class="subtask done">☑ Write proof for Q3</div>
-        <div class="subtask">☐ Run test cases & submit</div>
-
-        <div class="add-subtask">+ ADD SUBTASK</div>
-
-        <div class="notes-title">NOTES</div>
-
-        <div class="notes-box">
-          Office hours moved to 4pm.<br /><br />
-          Submit via Gradescope.
+        <div class="notes-section">
+          <h3 class="notes-title">Notes</h3>
+          <div class="notes-content">
+            Office hours moved to 4pm. Submit via Gradescope.
+          </div>
         </div>
 
-        <div class="actions">
-          <button>↵ COMPLETE</button>
-          <button>E EDIT</button>
-          <button>⌫ DELETE</button>
+        <div class="detail-actions">
+          <button class="action-btn">
+            <i
+              data-lucide="corner-down-left"
+              style="width: 16px; height: 16px"
+            ></i>
+            <span class="action-label">Complete</span>
+          </button>
+          <button class="action-btn">
+            <span class="action-icon-text">E</span>
+            <span class="action-label">Edit</span>
+          </button>
+          <button class="action-btn">
+            <i data-lucide="x" style="width: 16px; height: 16px"></i>
+            <span class="action-label">Delete</span>
+          </button>
         </div>
       </aside>
     </div>
